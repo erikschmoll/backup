@@ -1,0 +1,30 @@
+module,skill,display-name,menu-code,description,action,args,phase,after,before,required,output-location,outputs
+PDA Method,pda-document-project,Document Project,DP,Analyze an existing project to produce useful documentation.,,anytime,,,false,project-knowledge,*
+PDA Method,pda-generate-project-context,Generate Project Context,GPC,Scan existing codebase to generate a lean LLM-optimized project-context.md. Essential for brownfield projects.,,anytime,,,false,output_folder,project context
+PDA Method,pda-quick-dev,Quick Dev,QQ,Unified intent-in code-out workflow: clarify plan implement review and present.,,anytime,,,false,implementation_artifacts,spec and project implementation
+PDA Method,pda-correct-course,Correct Course,CC,Navigate significant changes. May recommend start over update PRD redo architecture sprint planning or correct epics and stories.,,anytime,,,false,planning_artifacts,change proposal
+PDA Method,pda-agent-tech-writer,Write Document,WD,"Describe in detail what you want, and the agent will follow documentation best practices. Multi-turn conversation with subprocess for research/review.",write,,anytime,,,false,project-knowledge,document
+PDA Method,pda-agent-tech-writer,Update Standards,US,Update agent memory documentation-standards.md with your specific preferences if you discover missing document conventions.,update-standards,,anytime,,,false,_pda/_memory/tech-writer-sidecar,standards
+PDA Method,pda-agent-tech-writer,Mermaid Generate,MG,Create a Mermaid diagram based on user description. Will suggest diagram types if not specified.,mermaid,,anytime,,,false,planning_artifacts,mermaid diagram
+PDA Method,pda-agent-tech-writer,Validate Document,VD,Review the specified document against documentation standards and best practices. Returns specific actionable improvement suggestions organized by priority.,validate,[path],anytime,,,false,planning_artifacts,validation report
+PDA Method,pda-agent-tech-writer,Explain Concept,EC,Create clear technical explanations with examples and diagrams for complex concepts.,explain,[topic],anytime,,,false,project_knowledge,explanation
+PDA Method,pda-brainstorming,Brainstorm Project,BP,Expert guided facilitation through a single or multiple techniques.,,1-analysis,,,false,planning_artifacts,brainstorming session
+PDA Method,pda-market-research,Market Research,MR,"Market analysis competitive landscape customer needs and trends.",,1-analysis,,,false,"planning_artifacts|project-knowledge",research documents
+PDA Method,pda-domain-research,Domain Research,DR,Industry domain deep dive subject matter expertise and terminology.,,1-analysis,,,false,"planning_artifacts|project_knowledge",research documents
+PDA Method,pda-technical-research,Technical Research,TR,Technical feasibility architecture options and implementation approaches.,,1-analysis,,,false,"planning_artifacts|project_knowledge",research documents
+PDA Method,pda-product-brief,Create Brief,CB,A guided experience to nail down your product idea.,,1-analysis,,,false,planning_artifacts,product brief
+PDA Method,pda-create-prd,Create PRD,CP,Expert led facilitation to produce your Product Requirements Document.,,2-planning,,,true,planning_artifacts,prd
+PDA Method,pda-validate-prd,Validate PRD,VP,,,[path],2-planning,pda-create-prd,,false,planning_artifacts,prd validation report
+PDA Method,pda-edit-prd,Edit PRD,EP,,,[path],2-planning,pda-validate-prd,,false,planning_artifacts,updated prd
+PDA Method,pda-create-ux-design,Create UX,CU,"Guidance through realizing the plan for your UX, strongly recommended if a UI is a primary piece of the proposed project.",,2-planning,pda-create-prd,,false,planning_artifacts,ux design
+PDA Method,pda-create-architecture,Create Architecture,CA,Guided workflow to document technical decisions.,,3-solutioning,,,true,planning_artifacts,architecture
+PDA Method,pda-create-epics-and-stories,Create Epics and Stories,CE,,,3-solutioning,pda-create-architecture,,true,planning_artifacts,epics and stories
+PDA Method,pda-check-implementation-readiness,Check Implementation Readiness,IR,Ensure PRD UX Architecture and Epics Stories are aligned.,,3-solutioning,pda-create-epics-and-stories,,true,planning_artifacts,readiness report
+PDA Method,pda-sprint-planning,Sprint Planning,SP,Kicks off implementation by producing a plan the implementation agents will follow in sequence for every story.,,4-implementation,,,true,implementation_artifacts,sprint status
+PDA Method,pda-sprint-status,Sprint Status,SS,Anytime: Summarize sprint status and route to next workflow.,,4-implementation,pda-sprint-planning,,false,,
+PDA Method,pda-create-story,Create Story,CS,"Story cycle start: Prepare first found story in the sprint plan that is next or a specific epic/story designation.",create,,4-implementation,pda-sprint-planning,pda-create-story:validate,true,implementation_artifacts,story
+PDA Method,pda-create-story,Validate Story,VS,Validates story readiness and completeness before development work begins.,validate,,4-implementation,pda-create-story:create,pda-dev-story,false,implementation_artifacts,story validation report
+PDA Method,pda-dev-story,Dev Story,DS,Story cycle: Execute story implementation tasks and tests then CR then back to DS if fixes needed.,,4-implementation,pda-create-story:validate,,true,,
+PDA Method,pda-code-review,Code Review,CR,Story cycle: If issues back to DS if approved then next CS or ER if epic complete.,,4-implementation,pda-dev-story,,false,,
+PDA Method,pda-qa-generate-e2e-tests,QA Automation Test,QA,Generate automated API and E2E tests for implemented code. NOT for code review or story validation — use CR for that.,,4-implementation,pda-dev-story,,false,implementation_artifacts,test suite
+PDA Method,pda-retrospective,Retrospective,ER,Optional at epic end: Review completed work lessons learned and next epic or if major issues consider CC.,,4-implementation,pda-code-review,,false,implementation_artifacts,retrospective

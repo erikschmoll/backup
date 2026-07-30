@@ -1,0 +1,50 @@
+{
+  "servers": {
+    "azure-devops": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["_pda/_config/custom/scripts/start-azure-devops-mcp.js"]
+    },
+    "figma-design": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "cursor-talk-to-figma-mcp"]
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    },
+    "mui-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@mui/mcp@latest"]
+    },
+    "postgres": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "${env:POSTGRES_CONNECTION_STRING}"
+      ]
+    },
+    "mongodb": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mongodb-mcp-server",
+        "--connectionString",
+        "${env:MONGODB_CONNECTION_STRING}"
+      ]
+    },
+    "teradata": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["teradata-mcp-server"],
+      "env": {
+        "DATABASE_URI": "${env:TERADATA_DATABASE_URI}"
+      }
+    }
+  }
+}
